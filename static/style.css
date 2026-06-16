@@ -1,0 +1,353 @@
+/* --- MODERN PROFESSIONAL THEME --- */
+
+:root {
+    --primary-color: #0052cc; /* Professional Blue */
+    --light-gray: #f4f7f6;
+    --medium-gray: #e9ecef;
+    --dark-gray: #dee2e6;
+    --text-color: #212529;
+    --sidebar-bg: #ffffff;
+    --body-bg: #f4f7f6;
+    --border-radius-lg: 12px;
+    --border-radius-md: 8px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --box-shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+body {
+    display: flex;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--body-bg);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 300px;
+    background-color: var(--sidebar-bg);
+    color: var(--text-color);
+    padding: 24px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--dark-gray);
+    transition: all 0.3s ease;
+}
+
+.sidebar-content {
+    flex-grow: 1;
+}
+
+.sidebar h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+.sidebar h5 {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* Form Elements */
+.form-control {
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--dark-gray);
+    padding: 10px 12px;
+}
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.15);
+}
+
+.btn {
+    border-radius: var(--border-radius-md);
+    padding: 10px 16px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+}
+.btn-primary:hover {
+    background-color: #0041a3;
+}
+
+/* Sidebar Column List */
+#columns-ul {
+    font-size: 0.9em;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: var(--body-bg);
+    padding: 12px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--dark-gray);
+}
+#columns-ul li {
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+#columns-ul li:nth-child(odd) {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+#clear-session-wrapper {
+    flex-shrink: 0;
+}
+
+/* --- MAIN CONTENT AREA --- */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+header {
+    flex-shrink: 0;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--dark-gray);
+    background-color: #ffffff;
+    box-shadow: var(--box-shadow);
+    z-index: 10;
+}
+header h4 {
+    font-weight: 600;
+}
+
+.chat-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 24px;
+    background-color: var(--body-bg);
+    scroll-behavior: smooth;
+}
+
+/* --- CHAT INPUT AREA --- */
+.chat-input-area {
+    padding: 16px 24px;
+    background-color: #ffffff;
+    border-top: 1px solid var(--dark-gray);
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.03);
+    flex-shrink: 0;
+}
+.chat-input-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+#chat-input {
+    flex-grow: 1;
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--dark-gray);
+    padding: 14px 20px;
+    font-size: 1rem;
+    box-shadow: var(--box-shadow-inset);
+}
+#chat-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.15);
+}
+#chat-submit {
+    flex-shrink: 0;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    margin-left: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#chat-submit svg {
+    margin-bottom: -2px;
+}
+
+
+/* --- CHAT MESSAGES (Modern Bubbles) --- */
+.chat-message {
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    border-radius: var(--border-radius-lg);
+    max-width: 80%;
+    word-wrap: break-word;
+    box-shadow: var(--box-shadow);
+}
+
+.chat-message.user {
+    background-color: var(--primary-color);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-message.assistant {
+    background-color: #ffffff;
+    color: var(--text-color);
+    margin-right: auto;
+    border: 1px solid var(--medium-gray);
+    border-bottom-left-radius: 4px;
+}
+
+/* AI Code block styling */
+.chat-message.assistant pre {
+    background-color: #282c34;
+    color: #abb2bf;
+    padding: 12px;
+    border-radius: var(--border-radius-md);
+    overflow-x: auto;
+    font-size: 0.9em;
+    margin-top: 10px;
+}
+
+/* Plotly graph container - FIXED FOR PERFECT DISPLAY */
+.plot-container {
+    width: 100%;
+    min-height: 500px;
+    height: auto;
+    border-radius: var(--border-radius-md);
+    overflow: visible !important; /* Allow legends to show outside */
+    margin-top: 12px;
+    background: white;
+    padding: 10px;
+    box-shadow: var(--box-shadow);
+}
+
+/* Fix for Plotly modebar */
+.plot-container .modebar {
+    right: 10px !important;
+    top: 10px !important;
+}
+
+/* ============================================ */
+/* SCROLLABLE TABLE CONTAINERS - YEH FIX HAI! */
+/* ============================================ */
+
+/* Table wrapper with fixed height and scroll */
+.table-responsive-wrapper {
+    width: 100%;
+    max-height: 500px; /* Fixed height */
+    overflow-x: auto;
+    overflow-y: auto;
+    border: 1px solid var(--dark-gray);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--box-shadow);
+    margin-top: 12px;
+    background-color: #ffffff;
+}
+
+/* Preview container for upload preview */
+#preview-container {
+    max-height: 400px;
+    overflow: auto;
+    border: 1px solid var(--dark-gray);
+    border-radius: var(--border-radius-md);
+    margin-top: 15px;
+    background-color: #ffffff;
+}
+
+/* Result container for chat results */
+.result-container {
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid var(--dark-gray);
+    border-radius: var(--border-radius-md);
+    margin: 15px 0;
+    background-color: white;
+}
+
+/* Custom Scrollbar Styling */
+.table-responsive-wrapper::-webkit-scrollbar,
+.result-container::-webkit-scrollbar,
+#preview-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.table-responsive-wrapper::-webkit-scrollbar-track,
+.result-container::-webkit-scrollbar-track,
+#preview-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.table-responsive-wrapper::-webkit-scrollbar-thumb,
+.result-container::-webkit-scrollbar-thumb,
+#preview-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.table-responsive-wrapper::-webkit-scrollbar-thumb:hover,
+.result-container::-webkit-scrollbar-thumb:hover,
+#preview-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Sticky table headers */
+.table-responsive-wrapper table thead th,
+.result-container table thead th,
+#preview-container table thead th {
+    position: sticky;
+    top: 0;
+    background-color: var(--light-gray);
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Table styling */
+.table {
+    margin-bottom: 0; 
+}
+.table thead th {
+    background-color: var(--light-gray);
+    border-bottom: 2px solid var(--dark-gray);
+    font-weight: 600;
+}
+.table tbody tr:nth-child(even) {
+    background-color: var(--light-gray);
+}
+.table td, .table th {
+    padding: 12px 14px;
+    vertical-align: middle;
+}
+
+/* Spinner for AI thinking */
+.spinner-container {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    padding: 10px 0;
+    color: #555;
+}
+
+/* Scroll to Bottom Button */
+#scroll-to-bottom {
+    display: none; 
+    position: absolute;
+    bottom: 110px;
+    right: 30px;
+    z-index: 100;
+    background-color: #ffffff;
+    color: var(--primary-color);
+    border: 1px solid var(--dark-gray);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    box-shadow: var(--box-shadow);
+    transition: all 0.2s ease;
+}
+#scroll-to-bottom:hover {
+    background-color: var(--light-gray);
+    transform: translateY(-2px);
+}
